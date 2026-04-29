@@ -80,7 +80,7 @@ public class GameUIManager : MonoBehaviour
             skillTumeImage.sprite = currentTume.tumeSprite; //タイトルで選んだツムをスキルボタンの場所に表示
             skillTumeImage.raycastTarget = false;
         }
-           
+
         Debug.Log("セットされたツム　" + currentTume);
 
         skillButton.enabled = false; //スキルボタンを押せないように

@@ -63,6 +63,10 @@ public class TitleUIManager : MonoBehaviour
     [SerializeField] Text rank2Text;
     [SerializeField] Text rank3Text;
 
+    [SerializeField, Header("ランキングが入れ替わったときに表示するアイコン")]
+    private Image rankingChangeImage;
+
+
     bool isShowing = false;
     Tween rankingTween;
 
@@ -118,6 +122,8 @@ public class TitleUIManager : MonoBehaviour
         //スタート時ランキングパネルの場所を固定
         rankingPanel.anchoredPosition = new Vector2(startRankingPosX, rankingPanel.anchoredPosition.y);
         rankingGroup.alpha = 0;
+
+        ShowRankingChange();
     }
 
     public void OnSelectTume(TumeData tumeData) //選択中のツムボタンを押した時（ツムの説明などを表示。※仮選択）　インスペクターで表示されない
@@ -253,6 +259,8 @@ public class TitleUIManager : MonoBehaviour
            .Append(rankingGroup.DOFade(1f, rankingPanelDuration))
            .Join(rankingPanel.DOAnchorPosX(0, rankingPanelDuration))
            .SetEase(Ease.OutCubic);
+
+        rankingChangeImage.enabled = false;
     }
 
     public void HideRankingPanel() //ランキングパネルを非表示
@@ -277,5 +285,17 @@ public class TitleUIManager : MonoBehaviour
         rank1Text.text = rank1.ToString("N0");
         rank2Text.text = rank2.ToString("N0");
         rank3Text.text = rank3.ToString("N0");
+    }
+
+    public void ShowRankingChange() //ランキングアイコン表示
+    {
+        if (GameResultDat.isRankingChanged)
+        {
+            rankingChangeImage.enabled = true;
+        }
+        else
+        {
+            rankingChangeImage.enabled = false;
+        }
     }
 }

@@ -70,6 +70,7 @@ public class LevelManager : MonoBehaviour
 
     GameUIManager gameUIManager;
     LoadManager loadManager;
+    TitleUIManager titleUIManager;
 
     private void Awake()
     {
@@ -79,6 +80,7 @@ public class LevelManager : MonoBehaviour
     {
         loadManager = FindObjectOfType<LoadManager>();
         gameUIManager = FindObjectOfType<GameUIManager>();
+        titleUIManager = FindObjectOfType<TitleUIManager>();
 
         scoreText.text = "0";
     }
@@ -484,6 +486,8 @@ public class LevelManager : MonoBehaviour
         int rank2 = PlayerPrefs.GetInt(RankingKeys.rank2Key, 0);
         int rank3 = PlayerPrefs.GetInt(RankingKeys.rank3Key, 0);
 
+        int[] beforeRank = { rank1, rank2, rank3 };
+
         int[] ranks = { rank1, rank2, rank3, newScore };
 
         //配列を昇格ソート
@@ -500,5 +504,14 @@ public class LevelManager : MonoBehaviour
         PlayerPrefs.SetInt(RankingKeys.rank2Key, rank2);
         PlayerPrefs.SetInt(RankingKeys.rank3Key, rank3);
         PlayerPrefs.Save();
+
+        //ランキング変動チェック
+        bool isRankingChange = beforeRank[0] != rank1 || beforeRank[1] != rank2 || beforeRank[2] != rank3;
+
+        if(isRankingChange) //ランキングが入れ替わっていたら
+        {
+            Debug.Log("ランキングが入れ替わりました");
+            GameResultDat.isRankingChanged = isRankingChange;
+        }
     }
 }
